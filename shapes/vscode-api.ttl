@@ -1,0 +1,66 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vscode: <https://vscode-api.org/vocab#> .
+
+# Window API Shapes
+
+vscode:ShowInformationMessageParams
+  a sh:NodeShape ;
+  sh:property [
+    sh:path vscode:message ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The message to show" ;
+  ] ;
+  sh:property [
+    sh:path vscode:items ;
+    sh:datatype xsd:string ;
+    sh:description "Optional items to show as buttons" ;
+  ] .
+
+vscode:ShowInformationMessageResult
+  a sh:NodeShape ;
+  sh:property [
+    sh:path vscode:selectedItem ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:description "The item selected by the user" ;
+  ] .
+
+# Workspace API Shapes
+
+vscode:OpenTextDocumentParams
+  a sh:NodeShape ;
+  sh:property [
+    sh:path vscode:uri ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:description "The document URI" ;
+  ] .
+
+vscode:OpenTextDocumentResult
+  a sh:NodeShape ;
+  sh:property [
+    sh:path vscode:document ;
+    sh:node vscode:TextDocument ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] .
+
+vscode:TextDocument
+  a sh:NodeShape ;
+  sh:property [
+    sh:path vscode:uri ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path vscode:languageId ;
+    sh:datatype xsd:string ;
+  ] ;
+  sh:property [
+    sh:path vscode:version ;
+    sh:datatype xsd:integer ;
+  ] .
